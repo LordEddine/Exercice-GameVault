@@ -1,0 +1,769 @@
+\documentclass[12pt,a4paper]{article}
+
+% ===================== PACKAGES =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+\usepackage{colortbl}
+\usepackage{array}
+
+% ===================== GEOMETRY =====================
+\geometry{margin=2.2cm, top=2.5cm, bottom=2.5cm}
+
+% ===================== COLORS =====================
+\definecolor{primary}{HTML}{1E3A5F}
+\definecolor{secondary}{HTML}{4A90D9}
+\definecolor{accent}{HTML}{E67E22}
+\definecolor{success}{HTML}{27AE60}
+\definecolor{lightbg}{HTML}{F0F4F8}
+\definecolor{codebg}{HTML}{1E1E2E}
+\definecolor{codetext}{HTML}{CDD6F4}
+\definecolor{codekeyword}{HTML}{CBA6F7}
+\definecolor{codestring}{HTML}{A6E3A1}
+\definecolor{codecomment}{HTML}{6C7086}
+\definecolor{warnbg}{HTML}{FFF3CD}
+\definecolor{warnborder}{HTML}{FFC107}
+
+% ===================== LISTINGS =====================
+\lstdefinestyle{darkcode}{
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\normalsize\color{codetext},
+    keywordstyle=\color{codekeyword}\bfseries,
+    stringstyle=\color{codestring},
+    commentstyle=\color{codecomment}\itshape,
+    breaklines=true,
+    frame=tb,
+    framerule=1.5pt,
+    rulecolor=\color{secondary},
+    xleftmargin=12pt,
+    xrightmargin=12pt,
+    framexleftmargin=8pt,
+    framexrightmargin=8pt,
+    aboveskip=12pt,
+    belowskip=12pt,
+    tabsize=2,
+    showstringspaces=false,
+    numbers=left,
+    numberstyle=\footnotesize\color{secondary},
+    numbersep=10pt,
+}
+
+% Style pour les hints/pseudocode (code incomplet)
+\lstdefinestyle{hintcode}{
+    backgroundcolor=\color{lightbg},
+    basicstyle=\ttfamily\normalsize\color{primary},
+    keywordstyle=\color{accent}\bfseries,
+    commentstyle=\color{codecomment}\itshape,
+    breaklines=true,
+    frame=leftline,
+    framerule=3pt,
+    rulecolor=\color{accent},
+    xleftmargin=15pt,
+    xrightmargin=8pt,
+    aboveskip=12pt,
+    belowskip=12pt,
+    tabsize=2,
+    showstringspaces=false,
+    numbers=none,
+}
+
+\lstset{style=darkcode, literate={è}{{\`e}}1 {é}{{\'e}}1 {ê}{{\^e}}1 {ë}{{\"e}}1 {à}{{\`a}}1 {â}{{\^a}}1 {ù}{{\`u}}1 {û}{{\^u}}1 {ô}{{\^o}}1 {î}{{\^i}}1 {ï}{{\"i}}1 {ç}{{\c{c}}}1}
+
+% ===================== TCOLORBOX =====================
+\tcbuselibrary{skins, breakable}
+
+\newtcolorbox{infobox}[1][]{
+    colback=lightbg,
+    colframe=secondary,
+    coltitle=white,
+    fonttitle=\bfseries,
+    title={#1},
+    rounded corners,
+    boxrule=1pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+    breakable
+}
+
+\newtcolorbox{warnbox}[1][]{
+    colback=warnbg,
+    colframe=warnborder,
+    coltitle=black,
+    fonttitle=\bfseries,
+    title={\faExclamationTriangle\hspace{6pt}#1},
+    rounded corners,
+    boxrule=1pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+}
+
+\newtcolorbox{stepbox}[1][]{
+    colback=white,
+    colframe=primary,
+    coltitle=white,
+    colbacktitle=primary,
+    fonttitle=\bfseries\large,
+    title={#1},
+    rounded corners,
+    boxrule=1.2pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+    breakable,
+    before upper={\setlength{\parskip}{6pt}}
+}
+
+\newtcolorbox{bonusbox}[1][]{
+    colback=success!5,
+    colframe=success,
+    coltitle=white,
+    colbacktitle=success,
+    fonttitle=\bfseries,
+    title={\faStar\hspace{6pt}#1},
+    rounded corners,
+    boxrule=1pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+}
+
+% ===================== HEADERS =====================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{primary}\textbf{Services Web} -- Collège de Maisonneuve}
+\fancyhead[R]{\small\color{primary}Exercice Pratique -- Hiver 2026}
+\fancyfoot[C]{\small\color{primary}\thepage}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{primary}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{primary}\leaders\hrule height \footrulewidth\hfill}}
+
+% ===================== TITLE FORMAT =====================
+\titleformat{\section}{\Large\bfseries\color{primary}}{}{0em}{\faChevronRight\hspace{8pt}}
+\titleformat{\subsection}{\large\bfseries\color{secondary}}{}{0em}{}
+
+% ===================== DOCUMENT =====================
+\begin{document}
+
+% ===================== TITLE PAGE =====================
+\begin{center}
+    \vspace*{0.5cm}
+
+    {\color{primary}\rule{\textwidth}{2pt}}
+    \vspace{0.4cm}
+
+    {\Huge\bfseries\color{primary} Exercice Pratique}\\[0.3cm]
+    {\LARGE\color{secondary} Services Web -- Hiver 2026}\\[0.6cm]
+
+    \begin{tcolorbox}[
+        colback=primary,
+        colframe=primary,
+        coltext=white,
+        width=0.85\textwidth,
+        halign=center,
+        arc=8pt,
+        boxrule=0pt,
+        top=12pt, bottom=12pt
+    ]
+        {\fontsize{28}{34}\selectfont\bfseries \faGamepad\hspace{10pt} GameVault}\\[6pt]
+        {\Large Application de collection de jeux vidéo}
+    \end{tcolorbox}
+
+    \vspace{0.6cm}
+
+    \begin{tabular}{>{\color{primary}\bfseries}r l}
+        \faCalendarAlt\hspace{4pt} Date          & Hiver 2026 \\[4pt]
+        \faClock\hspace{4pt} Durée              & 3 heures \\[4pt]
+        \faUsers\hspace{4pt} Travail             & En équipe de 2 ou 3 \\[4pt]
+        \faLaptopCode\hspace{4pt} Technologies  & Next.js, TypeScript, Prisma, Neon, Clerk \\[4pt]
+        \faTrophy\hspace{4pt} Pondération        & /100 points \\
+    \end{tabular}
+
+    \vspace{0.5cm}
+    {\color{primary}\rule{\textwidth}{2pt}}
+\end{center}
+
+\vspace{0.3cm}
+
+% ===================== DESCRIPTION DU PROJET =====================
+\section{Description du projet}
+
+Vous allez créer \textbf{GameVault}, une application web permettant aux utilisateurs de gérer leur collection personnelle de jeux vidéo. Chaque utilisateur pourra ajouter des jeux à sa collection, leur attribuer une note, un statut (en cours, terminé, à jouer), et consulter les collections des autres membres.
+
+\begin{infobox}[\faGamepad\hspace{6pt} Concept de l'application]
+\textbf{GameVault} est un réseau social minimaliste centré sur les jeux vidéo :
+\begin{itemize}[leftmargin=1.2em, itemsep=2pt]
+    \item Chaque utilisateur possède une \textbf{collection personnelle} de jeux
+    \item Les jeux ont un \textbf{titre}, une \textbf{plateforme}, un \textbf{statut} et une \textbf{note} sur 5
+    \item Les utilisateurs peuvent parcourir les \textbf{collections publiques} des autres membres
+    \item Un \textbf{tableau de bord} affiche des statistiques sur sa propre collection
+\end{itemize}
+\end{infobox}
+
+\vspace{0.3cm}
+
+% ===================== OBJECTIFS =====================
+\section{Objectifs d'apprentissage}
+
+À la fin de cet exercice, vous serez en mesure de :
+
+\begin{enumerate}[leftmargin=1.5em, itemsep=4pt]
+    \item Initialiser un projet \textbf{Next.js 14+} avec \textbf{TypeScript} et l'App Router
+    \item Configurer \textbf{Clerk} pour l'authentification (inscription, connexion, protection de routes)
+    \item Modéliser une base de données avec \textbf{Prisma ORM} connectée à \textbf{Neon PostgreSQL}
+    \item Créer des \textbf{Server Actions} pour les opérations CRUD
+    \item Construire une interface utilisateur fonctionnelle et stylée avec \textbf{Tailwind CSS}
+    \item Travailler en équipe avec \textbf{Git/GitHub}
+\end{enumerate}
+
+\newpage
+
+% ===================== PRÉREQUIS =====================
+\section{Prérequis et mise en place}
+
+\begin{warnbox}[Avant de commencer]
+Assurez-vous que chaque membre de l'équipe a :
+\begin{itemize}[leftmargin=1.2em, itemsep=2pt]
+    \item Node.js 18+ installé
+    \item Un compte \textbf{GitHub} (un dépôt partagé par équipe)
+    \item Un compte \textbf{Clerk} (\texttt{https://clerk.com}) -- plan gratuit
+    \item Un compte \textbf{Neon} (\texttt{https://neon.tech}) -- plan gratuit
+\end{itemize}
+\end{warnbox}
+
+\vspace{0.4cm}
+
+% ===================== ÉTAPE 1 =====================
+\begin{stepbox}[\faRocket\hspace{6pt} Étape 1 -- Initialisation du projet (30 min)]
+
+\subsection{1.1 Créer le projet Next.js}
+
+\begin{lstlisting}[language=bash, morekeywords={npx, cd}]
+npx create-next-app@latest gamevault --typescript --tailwind --eslint --app --src-dir
+cd gamevault
+\end{lstlisting}
+
+\subsection{1.2 Installer les dépendances}
+
+\begin{lstlisting}[language=bash, morekeywords={npm, install}]
+npm install @clerk/nextjs @prisma/client
+npm install -D prisma
+\end{lstlisting}
+
+\subsection{1.3 Initialiser Prisma}
+
+\begin{lstlisting}[language=bash, morekeywords={npx}]
+npx prisma init
+\end{lstlisting}
+
+\subsection{1.4 Configurer les variables d'environnement}
+
+Dans le fichier \texttt{.env}, ajoutez vos clés :
+
+\begin{lstlisting}[style=hintcode, language=java]
+# Clerk
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_...
+CLERK_SECRET_KEY=sk_test_...
+NEXT_PUBLIC_CLERK_SIGN_IN_URL=/sign-in
+NEXT_PUBLIC_CLERK_SIGN_UP_URL=/sign-up
+
+# Neon (Prisma)
+DATABASE_URL="postgresql://user:pass@ep-xxx.us-east-2.aws.neon.tech/gamevault?sslmode=require"
+\end{lstlisting}
+
+\subsection{1.5 Initialiser le dépôt Git}
+
+Un membre crée le dépôt GitHub et invite les coéquipiers comme collaborateurs. N'oubliez pas d'ajouter \texttt{.env} au \texttt{.gitignore}.
+
+\end{stepbox}
+
+\vspace{0.5cm}
+
+% ===================== ÉTAPE 2 =====================
+\begin{stepbox}[\faDatabase\hspace{6pt} Étape 2 -- Modèle de données avec Prisma (25 min)]
+
+\subsection{2.1 Schéma Prisma}
+
+Modifiez le fichier \texttt{prisma/schema.prisma} :
+
+\begin{lstlisting}[style=hintcode, language=java, morekeywords={generator, client, datasource, db, model, enum, String, Int, DateTime, Boolean, now, autoincrement, default, id, unique, relation, fields, references}]
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum GameStatus {
+  A_JOUER
+  EN_COURS
+  TERMINE
+  ABANDONNE
+}
+
+enum Platform {
+  PC
+  PS5
+  XBOX
+  SWITCH
+  MOBILE
+  AUTRE
+}
+
+model Game {
+  id          Int        @id @default(autoincrement())
+  title       String
+  platform    Platform
+  status      GameStatus @default(A_JOUER)
+  rating      Int?       // Note sur 5 (nullable)
+  imageUrl    String?
+  userId      String     // ID Clerk de l'utilisateur
+  isPublic    Boolean    @default(true)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@index([userId])
+}
+\end{lstlisting}
+
+\subsection{2.2 Appliquer la migration}
+
+\begin{lstlisting}[style=hintcode, language=java, morekeywords={npx}]
+npx prisma migrate dev --name init
+npx prisma generate
+\end{lstlisting}
+
+\subsection{2.3 Créer le client Prisma}
+
+Créez le fichier \texttt{src/lib/prisma.ts}. Voici la structure attendue :
+
+\begin{lstlisting}[style=hintcode, language=java, morekeywords={import, from, const, export, default}]
+// 1. Importer PrismaNeon depuis '@prisma/adapter-neon'
+// 2. Importer PrismaClient depuis le dossier generated
+// 3. Configurer dotenv
+
+// TODO: Créer l'adaptateur Neon avec la connectionString
+const adapter = ...
+
+// TODO: Créer le client Prisma avec l'adaptateur
+const prisma = ...
+
+// TODO: Exporter le client
+\end{lstlisting}
+
+\begin{warnbox}[Indice]
+Consultez la documentation de \texttt{@prisma/adapter-neon} pour comprendre comment configurer l'adaptateur avec Neon.
+\end{warnbox}
+
+\end{stepbox}
+
+\vspace{0.5cm}
+
+% ===================== ÉTAPE 3 =====================
+\begin{stepbox}[\faLock\hspace{6pt} Étape 3 -- Authentification avec Clerk (25 min)]
+
+\subsection{3.1 Configurer le middleware}
+
+Créez le fichier \texttt{src/middleware.ts} pour protéger certaines routes :
+
+\begin{lstlisting}[style=hintcode, language=java, morekeywords={import, from, export, const, default}]
+// Importer clerkMiddleware et createRouteMatcher de Clerk
+
+// TODO: Définir les routes publiques (accueil, auth, explore)
+const isPublicRoute = createRouteMatcher([...]);
+
+// TODO: Configurer le middleware
+// - Si la route n'est pas publique, appeler auth.protect()
+
+export const config = {
+  matcher: [/* TODO: pattern pour matcher les routes */],
+};
+\end{lstlisting}
+
+\textbf{Indices :} Consultez la documentation Clerk pour Next.js App Router. Le matcher doit exclure les fichiers statiques et \texttt{\_next}.
+
+\subsection{3.2 Configurer le layout principal}
+
+Modifiez \texttt{src/app/layout.tsx} pour envelopper l'application avec \texttt{ClerkProvider}.
+
+\begin{lstlisting}[style=hintcode, language=java, morekeywords={import, from, export, default}]
+// TODO: Importer ClerkProvider et la localisation française
+
+// TODO: Wrapper l'application avec ClerkProvider
+//       Configurer la localisation en français (frFR)
+\end{lstlisting}
+
+\subsection{3.3 Créer les pages d'authentification}
+
+Créez les fichiers suivants avec les composants Clerk appropriés :
+
+\begin{itemize}[leftmargin=1.2em, itemsep=4pt]
+    \item \texttt{src/app/sign-in/[[...sign-in]]/page.tsx} $\rightarrow$ Composant \texttt{<SignIn />}
+    \item \texttt{src/app/sign-up/[[...sign-up]]/page.tsx} $\rightarrow$ Composant \texttt{<SignUp />}
+\end{itemize}
+
+\textbf{Indice :} Centrez les composants avec Flexbox (\texttt{flex items-center justify-center}).
+
+\subsection{3.4 Barre de navigation}
+
+Créez \texttt{src/components/Navbar.tsx} avec les composants Clerk \texttt{<UserButton />}, \texttt{<SignedIn />} et \texttt{<SignedOut />} pour afficher la navigation conditionnellement.
+
+\end{stepbox}
+
+\vspace{0.5cm}
+
+% ===================== ÉTAPE 4 =====================
+\begin{stepbox}[\faCode\hspace{6pt} Étape 4 -- Server Actions et CRUD (50 min)]
+
+\subsection{4.1 Créer les Server Actions}
+
+Créez le fichier \texttt{src/actions/games.ts}. Vous devez implémenter les fonctions CRUD suivantes :
+
+\begin{lstlisting}[style=hintcode, language=java, morekeywords={import, from, export, async, function, interface}]
+"use server";
+
+// TODO: Imports nécessaires (prisma, auth, revalidatePath, types)
+
+// TODO: Définir l'interface GameFormData
+interface GameFormData {
+  // title, platform, status, rating?, imageUrl?
+}
+
+// TODO: Implémenter les 5 Server Actions suivantes
+export async function addGame(data: GameFormData) { ... }
+export async function getUserGames() { ... }
+export async function deleteGame(gameId: number) { ... }
+export async function updateGame(gameId: number, data: Partial<GameFormData>) { ... }
+export async function getPublicGames() { ... }
+\end{lstlisting}
+
+\begin{infobox}[\faLightbulb\hspace{6pt} Points importants]
+\begin{itemize}[leftmargin=1.2em, itemsep=2pt]
+    \item Chaque action doit vérifier que l'utilisateur est authentifié avec \texttt{auth()}
+    \item Utilisez \texttt{revalidatePath("/dashboard")} après les mutations
+    \item Pour \texttt{delete} et \texttt{update}, vérifiez que le jeu appartient à l'utilisateur
+    \item \texttt{getPublicGames} ne nécessite pas d'authentification
+\end{itemize}
+\end{infobox}
+
+\subsection{4.2 Pages à implémenter}
+
+Vous devez maintenant créer les pages et composants suivants. Le code exact est \textbf{à votre charge} --- utilisez vos connaissances en React et Tailwind CSS :
+
+\begin{enumerate}[leftmargin=1.5em, itemsep=6pt]
+    \item \textbf{\texttt{/dashboard}} -- Page principale (protégée)
+    \begin{itemize}[leftmargin=1em, itemsep=2pt]
+        \item Afficher la liste des jeux de l'utilisateur
+        \item Bouton pour ajouter un nouveau jeu (ouvre un formulaire / modal)
+        \item Chaque jeu affiche : titre, plateforme, statut, note (étoiles)
+        \item Actions : modifier le statut, supprimer un jeu
+    \end{itemize}
+
+    \item \textbf{\texttt{/dashboard/add}} -- Formulaire d'ajout
+    \begin{itemize}[leftmargin=1em, itemsep=2pt]
+        \item Champs : titre, plateforme (select), statut (select), note (1-5), image URL (optionnel)
+        \item Validation des champs côté client
+        \item Appel du Server Action \texttt{addGame}
+    \end{itemize}
+
+    \item \textbf{\texttt{/explore}} -- Collections publiques (accessible sans connexion)
+    \begin{itemize}[leftmargin=1em, itemsep=2pt]
+        \item Afficher les jeux marqués comme publics
+        \item Filtrer par plateforme ou statut
+    \end{itemize}
+
+    \item \textbf{\texttt{/}} -- Page d'accueil
+    \begin{itemize}[leftmargin=1em, itemsep=2pt]
+        \item Présentation de l'application
+        \item Boutons vers inscription / connexion / exploration
+    \end{itemize}
+\end{enumerate}
+
+\end{stepbox}
+
+\vspace{0.5cm}
+
+% ===================== ÉTAPE 5 =====================
+\begin{stepbox}[\faChartBar\hspace{6pt} Étape 5 -- Tableau de bord et statistiques (20 min)]
+
+\subsection{5.1 Statistiques de la collection}
+
+Créez un composant \texttt{src/components/Stats.tsx} qui affiche :
+
+\begin{itemize}[leftmargin=1.2em, itemsep=4pt]
+    \item Nombre total de jeux dans la collection
+    \item Répartition par statut (ex : 5 en cours, 12 terminés, 3 à jouer)
+    \item Note moyenne de la collection
+    \item Plateforme la plus jouée
+\end{itemize}
+
+Vous pouvez créer un Server Action dédié \texttt{getStats()} ou calculer les statistiques côté serveur directement dans la page \texttt{/dashboard}.
+
+\subsection{5.2 Affichage visuel}
+
+Utilisez Tailwind CSS pour créer des \textbf{cartes de statistiques} visuellement attrayantes.
+
+\begin{lstlisting}[style=hintcode, language=html, morekeywords={div, className}]
+{/* TODO: Créer une grille responsive de cartes */}
+{/* Indice: grid, grid-cols-2, md:grid-cols-4, gap-4 */}
+
+{/* Chaque carte: fond blanc, coins arrondis, ombre, padding */}
+{/* Afficher le chiffre en grand + label descriptif */}
+\end{lstlisting}
+
+\textbf{Inspirez-vous} des dashboards modernes (Vercel, Stripe, etc.) pour le design.
+
+\end{stepbox}
+
+\vspace{0.5cm}
+
+% ===================== ÉTAPE 6 =====================
+\begin{stepbox}[\faPaintBrush\hspace{6pt} Étape 6 -- Design et finitions (20 min)]
+
+\subsection{6.1 Exigences minimales de design}
+
+\begin{itemize}[leftmargin=1.2em, itemsep=4pt]
+    \item L'application doit avoir un \textbf{thème visuel cohérent} (palette de couleurs, typographie)
+    \item La navigation doit être claire et fonctionnelle
+    \item L'application doit être \textbf{responsive} (mobile + desktop)
+    \item Les interactions utilisateur doivent inclure du \textbf{feedback visuel} (loading states, confirmations)
+\end{itemize}
+
+\subsection{6.2 Idées pour vous démarquer}
+
+\begin{itemize}[leftmargin=1.2em, itemsep=4pt]
+    \item Thème sombre / clair (toggle)
+    \item Animations avec Tailwind (\texttt{transition}, \texttt{hover:scale-105})
+    \item Système de notation par étoiles interactif
+    \item Badges ou récompenses (ex : ``Collectionneur : 10+ jeux'')
+\end{itemize}
+
+\end{stepbox}
+
+\vspace{0.5cm}
+
+% ===================== BONUS =====================
+\begin{bonusbox}[Fonctionnalités bonus (points supplémentaires)]
+Ces fonctionnalités ne sont pas obligatoires mais peuvent rapporter des \textbf{points bonus} :
+\begin{enumerate}[leftmargin=1.5em, itemsep=4pt]
+    \item \textbf{Recherche} -- Barre de recherche pour filtrer les jeux par titre (+3 pts)
+    \item \textbf{Favoris} -- Marquer des jeux d'autres utilisateurs comme favoris (+4 pts)
+    \item \textbf{Tri avancé} -- Trier par note, date d'ajout, statut, plateforme (+2 pts)
+    \item \textbf{API externe} -- Intégrer une API de jeux vidéo (ex: RAWG.io) pour auto-compléter les informations (+5 pts)
+\end{enumerate}
+\end{bonusbox}
+
+\vspace{0.5cm}
+
+% ===================== DÉFI BONUS : COMMENTAIRES =====================
+\begin{tcolorbox}[
+    colback=success!3,
+    colframe=success!80!black,
+    coltitle=white,
+    colbacktitle=success!80!black,
+    fonttitle=\bfseries\large,
+    title={\faTrophy\hspace{6pt} Défi bonus -- Commentaires sur les collections \hfill \textcolor{yellow!80!white}{+2\% sur la moyenne du cours}},
+    rounded corners,
+    boxrule=1.5pt,
+    left=8pt, right=8pt, top=8pt, bottom=8pt,
+    breakable
+]
+
+Cette fonctionnalité spéciale n'est pas notée dans le barème classique. L'équipe qui l'implémente correctement obtiendra un \textbf{+2\% ajouté directement à sa moyenne finale du cours}.
+
+\vspace{6pt}
+\textbf{Objectif :} Permettre aux utilisateurs de laisser des commentaires sur les collections publiques des autres membres.
+
+\vspace{8pt}
+{\color{primary}\textbf{\faListOl\hspace{6pt} Étapes à suivre :}}
+
+\begin{enumerate}[leftmargin=1.5em, itemsep=6pt]
+    \item \textbf{Modèle Prisma} -- Ajouter un modèle \texttt{Comment} dans votre schéma :
+    \begin{lstlisting}[style=hintcode, language=java, morekeywords={model, String, Int, DateTime, default, now, autoincrement, id, relation, fields, references}]
+model Comment {
+  // TODO: id, contenu du commentaire, userId (auteur),
+  //       targetUserId (propriétaire de la collection),
+  //       createdAt
+  // TODO: Réfléchir aux relations et index nécessaires
+}
+    \end{lstlisting}
+
+    \item \textbf{Migration} -- Appliquer la migration pour créer la table :
+    \begin{lstlisting}[style=hintcode, language=bash, morekeywords={npx}]
+npx prisma migrate dev --name add-comments
+    \end{lstlisting}
+
+    \item \textbf{Server Actions} -- Créer les actions dans \texttt{src/actions/comments.ts} :
+    \begin{itemize}[leftmargin=1em, itemsep=2pt]
+        \item \texttt{addComment(targetUserId, content)} -- Ajouter un commentaire
+        \item \texttt{getComments(targetUserId)} -- Récupérer les commentaires d'une collection
+        \item \texttt{deleteComment(commentId)} -- Supprimer son propre commentaire
+    \end{itemize}
+
+    \item \textbf{Interface} -- Afficher les commentaires sur la page d'exploration :
+    \begin{itemize}[leftmargin=1em, itemsep=2pt]
+        \item Section commentaires sous chaque collection publique
+        \item Formulaire d'ajout (visible uniquement si connecté)
+        \item Afficher l'auteur, la date et le contenu
+        \item Bouton supprimer (uniquement sur ses propres commentaires)
+    \end{itemize}
+
+    \item \textbf{Validation et sécurité} :
+    \begin{itemize}[leftmargin=1em, itemsep=2pt]
+        \item Vérifier que l'utilisateur est authentifié avant de commenter
+        \item Limiter la longueur du commentaire (ex : 500 caractères max)
+        \item Empêcher un utilisateur de commenter sa propre collection
+    \end{itemize}
+\end{enumerate}
+
+\end{tcolorbox}
+
+\newpage
+
+% ===================== BARÈME =====================
+\section{Barème de notation}
+
+\renewcommand{\arraystretch}{1.15}
+{\small
+\begin{tabularx}{\textwidth}{|>{\columncolor{lightbg}}X|c|c|}
+    \hline
+    \rowcolor{primary}
+    \textcolor{white}{\textbf{Critère}} &
+    \textcolor{white}{\textbf{Points}} &
+    \textcolor{white}{\textbf{Détails}} \\
+    \hline
+    \hline
+
+    \multicolumn{3}{|l|}{\cellcolor{secondary!15}\textbf{\faDatabase\hspace{4pt} 1. Base de données et Prisma}} \\
+    \hline
+    Schéma Prisma correct (modèle Game, enums) & 5 & Syntaxe, types, relations \\
+    \hline
+    Connexion fonctionnelle à Neon & 5 & Migration appliquée, données persistantes \\
+    \hline
+    Client Prisma singleton & 2 & Pattern singleton respecté \\
+    \hline
+    \hline
+
+    \multicolumn{3}{|l|}{\cellcolor{secondary!15}\textbf{\faLock\hspace{4pt} 2. Authentification Clerk}} \\
+    \hline
+    Inscription et connexion fonctionnelles & 5 & Flux complet sign-in / sign-up \\
+    \hline
+    Middleware de protection des routes & 5 & Routes protégées vs publiques \\
+    \hline
+    Affichage conditionnel (SignedIn / SignedOut) & 3 & Navbar adaptative \\
+    \hline
+    Utilisation de \texttt{userId} dans les actions & 2 & Lien utilisateur-données \\
+    \hline
+    \hline
+
+    \multicolumn{3}{|l|}{\cellcolor{secondary!15}\textbf{\faCode\hspace{4pt} 3. Server Actions et CRUD}} \\
+    \hline
+    Ajout d'un jeu (Create) & 5 & Formulaire + Server Action \\
+    \hline
+    Affichage de la collection (Read) & 5 & Liste dynamique \\
+    \hline
+    Modification d'un jeu (Update) & 5 & Changement statut / note \\
+    \hline
+    Suppression d'un jeu (Delete) & 5 & Avec confirmation \\
+    \hline
+    Validation des données & 3 & Côté client et/ou serveur \\
+    \hline
+    \hline
+
+    \multicolumn{3}{|l|}{\cellcolor{secondary!15}\textbf{\faPaintBrush\hspace{4pt} 4. Interface utilisateur}} \\
+    \hline
+    Page d'accueil attrayante & 5 & Design, contenu, appels à l'action \\
+    \hline
+    Dashboard fonctionnel et organisé & 5 & Liste des jeux, actions claires \\
+    \hline
+    Page d'exploration & 5 & Jeux publics, filtres \\
+    \hline
+    Statistiques de la collection & 5 & Cartes stats visuelles \\
+    \hline
+    Design responsive & 3 & Mobile + Desktop \\
+    \hline
+    Cohérence visuelle et qualité du design & 4 & Thème, typographie, couleurs \\
+    \hline
+    \hline
+
+    \multicolumn{3}{|l|}{\cellcolor{secondary!15}\textbf{\faGithub\hspace{4pt} 5. Travail d'équipe et qualité}} \\
+    \hline
+    Dépôt GitHub avec historique de commits & 4 & Commits réguliers des deux/trois membres \\
+    \hline
+    Qualité du code TypeScript & 4 & Typage, propreté, organisation \\
+    \hline
+    README.md du projet & 2 & Description, installation, membres \\
+    \hline
+    Gestion des erreurs & 3 & Try/catch, messages d'erreur \\
+    \hline
+    \hline
+
+    \multicolumn{3}{|l|}{\cellcolor{success!15}\textbf{\faStar\hspace{4pt} 6. Bonus}} \\
+    \hline
+    Recherche par titre & +3 & Barre de recherche fonctionnelle \\
+    \hline
+    Favoris d'autres utilisateurs & +4 & Modèle Favorite + logique \\
+    \hline
+    Tri avancé & +2 & Multi-critères \\
+    \hline
+    Intégration API externe (RAWG, etc.) & +5 & Auto-complétion données jeux \\
+    \hline
+    Commentaires sur les collections & \textbf{+2\%} & Modèle + CRUD + UI (voir défi) \\
+    \hline
+    \hline
+
+    \rowcolor{primary}
+    \textcolor{white}{\textbf{TOTAL}} &
+    \textcolor{white}{\textbf{/100}} &
+    \textcolor{white}{\textbf{+ 14 pts + 2\% moy.}} \\
+    \hline
+\end{tabularx}
+}
+
+\newpage
+
+% ===================== LIVRABLES =====================
+\section{Livrables et remise}
+
+\begin{infobox}[\faFileArchive\hspace{6pt} Ce que vous devez remettre]
+\begin{enumerate}[leftmargin=1.5em, itemsep=6pt]
+    \item \textbf{Lien GitHub} du dépôt (public ou accès accordé au professeur)
+    \item \textbf{README.md} contenant :
+    \begin{itemize}[leftmargin=1em, itemsep=2pt]
+        \item Noms et numéros des membres de l'équipe
+        \item Description du projet
+        \item Instructions d'installation et de lancement
+        \item Captures d'écran de l'application (2-3 minimum)
+        \item Répartition des tâches entre les membres
+    \end{itemize}
+    \item \textbf{Démonstration en direct} (5 min par équipe) lors de la prochaine séance
+\end{enumerate}
+\end{infobox}
+
+\vspace{0.3cm}
+
+\begin{warnbox}[Critères d'intégrité]
+\begin{itemize}[leftmargin=1.2em, itemsep=4pt]
+    \item L'historique Git doit montrer une \textbf{participation équitable} de tous les membres
+    \item L'utilisation d'outils d'IA est permise pour \textbf{comprendre} les concepts, mais le code final doit être compris et explicable par chaque membre
+    \item Lors de la démonstration, chaque membre doit pouvoir expliquer \textbf{sa contribution} et répondre à des questions sur le code
+\end{itemize}
+\end{warnbox}
+
+\vspace{0.4cm}
+
+\begin{center}
+    \color{primary}\rule{0.5\textwidth}{1pt}\\[0.3cm]
+    {\large\color{primary}\textbf{Bon développement et amusez-vous bien !} \faGamepad}
+\end{center}
+
+\end{document}

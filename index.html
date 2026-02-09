@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameVault — Exercice Pratique | Services Web</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">
+                <i class="fas fa-gamepad"></i> GameVault
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">Projet</a></li>
+                <li><a href="#tech">Technologies</a></li>
+                <li><a href="#steps">Étapes</a></li>
+                <li><a href="#bonus">Bonus</a></li>
+                <li><a href="#grading">Barème</a></li>
+                <li><a href="#deliverables">Livrables</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-laptop-code"></i> Services Web — Hiver 2026
+            </div>
+            <h1 class="hero-title">
+                <span class="hero-subtitle">Exercice Pratique</span>
+                <span class="hero-app-name"><i class="fas fa-gamepad"></i> GameVault</span>
+            </h1>
+            <p class="hero-description">
+                Créez une application web de collection de jeux vidéo avec 
+                <strong>Next.js</strong>, <strong>TypeScript</strong>, <strong>Prisma</strong>, <strong>Neon</strong> et <strong>Clerk</strong>.
+            </p>
+            <div class="hero-meta">
+                <div class="meta-item">
+                    <i class="fas fa-clock"></i>
+                    <span>3 heures</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-users"></i>
+                    <span>Équipe de 2-3</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-trophy"></i>
+                    <span>/100 points</span>
+                </div>
+            </div>
+            <a href="#steps" class="hero-cta">
+                Commencer <i class="fas fa-arrow-down"></i>
+            </a>
+        </div>
+        <div class="hero-scroll-indicator">
+            <div class="scroll-dot"></div>
+        </div>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Le projet</span>
+                <h2>Qu'est-ce que GameVault ?</h2>
+                <p>Un réseau social minimaliste centré sur les jeux vidéo</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card" data-aos="fade-up">
+                    <div class="feature-icon"><i class="fas fa-layer-group"></i></div>
+                    <h3>Collection personnelle</h3>
+                    <p>Chaque utilisateur gère sa propre collection de jeux vidéo avec titre, plateforme et statut.</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-delay="100">
+                    <div class="feature-icon"><i class="fas fa-star"></i></div>
+                    <h3>Notes & Statuts</h3>
+                    <p>Attribuez une note sur 5 et un statut (à jouer, en cours, terminé, abandonné) à chaque jeu.</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-delay="200">
+                    <div class="feature-icon"><i class="fas fa-globe"></i></div>
+                    <h3>Collections publiques</h3>
+                    <p>Parcourez les collections des autres membres et découvrez de nouveaux jeux.</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-delay="300">
+                    <div class="feature-icon"><i class="fas fa-chart-bar"></i></div>
+                    <h3>Tableau de bord</h3>
+                    <p>Statistiques visuelles : jeux totaux, répartition par statut, note moyenne, plateforme favorite.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TECHNOLOGIES ========== -->
+    <section class="section section-dark" id="tech">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Stack technique</span>
+                <h2>Technologies utilisées</h2>
+                <p>Un stack moderne pour une application full-stack</p>
+            </div>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <div class="tech-logo">
+                        <i class="fas fa-n" style="font-size:2rem"></i>
+                    </div>
+                    <h3>Next.js 14+</h3>
+                    <p>Framework React avec App Router et Server Actions</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-logo">
+                        <i class="fab fa-js" style="font-size:2rem; color:#3178C6"></i>
+                    </div>
+                    <h3>TypeScript</h3>
+                    <p>Typage statique pour un code robuste et maintenable</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-logo">
+                        <i class="fas fa-database" style="font-size:2rem; color:#2D3748"></i>
+                    </div>
+                    <h3>Prisma ORM</h3>
+                    <p>ORM moderne avec schéma déclaratif et migrations</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-logo">
+                        <i class="fas fa-bolt" style="font-size:2rem; color:#00E699"></i>
+                    </div>
+                    <h3>Neon PostgreSQL</h3>
+                    <p>Base de données serverless PostgreSQL dans le cloud</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-logo">
+                        <i class="fas fa-lock" style="font-size:2rem; color:#6C47FF"></i>
+                    </div>
+                    <h3>Clerk</h3>
+                    <p>Authentification complète (inscription, connexion, protection)</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-logo">
+                        <i class="fas fa-wind" style="font-size:2rem; color:#06B6D4"></i>
+                    </div>
+                    <h3>Tailwind CSS</h3>
+                    <p>Framework CSS utility-first pour un design rapide</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ÉTAPES ========== -->
+    <section class="section" id="steps">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Guide pas à pas</span>
+                <h2>Les 6 étapes</h2>
+                <p>Suivez ces étapes pour construire GameVault</p>
+            </div>
+            <div class="timeline">
+
+                <div class="timeline-item" data-step="1">
+                    <div class="timeline-marker">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3>Initialisation du projet</h3>
+                            <span class="timeline-time"><i class="fas fa-clock"></i> 30 min</span>
+                        </div>
+                        <ul>
+                            <li>Créer le projet Next.js avec TypeScript et Tailwind</li>
+                            <li>Installer les dépendances (Clerk, Prisma)</li>
+                            <li>Configurer les variables d'environnement</li>
+                            <li>Initialiser le dépôt Git partagé</li>
+                        </ul>
+                        <div class="code-block">
+                            <div class="code-header"><i class="fas fa-terminal"></i> Terminal</div>
+                            <pre><code>npx create-next-app@latest gamevault --typescript --tailwind --eslint --app --src-dir
+npm install @clerk/nextjs @prisma/client
+npm install -D prisma
+npx prisma init</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-step="2">
+                    <div class="timeline-marker">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3>Modèle de données avec Prisma</h3>
+                            <span class="timeline-time"><i class="fas fa-clock"></i> 25 min</span>
+                        </div>
+                        <ul>
+                            <li>Définir le schéma Prisma (modèle Game, enums GameStatus & Platform)</li>
+                            <li>Appliquer la migration vers Neon</li>
+                            <li>Créer le client Prisma avec l'adaptateur Neon</li>
+                        </ul>
+                        <div class="code-block">
+                            <div class="code-header"><i class="fas fa-file-code"></i> prisma/schema.prisma</div>
+                            <pre><code>enum GameStatus { A_JOUER  EN_COURS  TERMINE  ABANDONNE }
+enum Platform   { PC  PS5  XBOX  SWITCH  MOBILE  AUTRE }
+
+model Game {
+  id        Int        @id @default(autoincrement())
+  title     String
+  platform  Platform
+  status    GameStatus @default(A_JOUER)
+  rating    Int?
+  userId    String
+  isPublic  Boolean    @default(true)
+  // ... timestamps
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-step="3">
+                    <div class="timeline-marker">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3>Authentification avec Clerk</h3>
+                            <span class="timeline-time"><i class="fas fa-clock"></i> 25 min</span>
+                        </div>
+                        <ul>
+                            <li>Configurer le middleware de protection des routes</li>
+                            <li>Wrapper l'app avec ClerkProvider (localisation FR)</li>
+                            <li>Créer les pages sign-in / sign-up</li>
+                            <li>Barre de navigation avec composants Clerk</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-step="4">
+                    <div class="timeline-marker">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3>Server Actions et CRUD</h3>
+                            <span class="timeline-time"><i class="fas fa-clock"></i> 50 min</span>
+                        </div>
+                        <ul>
+                            <li><code>addGame()</code> — Ajouter un jeu à la collection</li>
+                            <li><code>getUserGames()</code> — Récupérer ses jeux</li>
+                            <li><code>updateGame()</code> — Modifier statut / note</li>
+                            <li><code>deleteGame()</code> — Supprimer un jeu</li>
+                            <li><code>getPublicGames()</code> — Collections publiques</li>
+                        </ul>
+                        <div class="pages-grid">
+                            <div class="page-card">
+                                <strong>/dashboard</strong>
+                                <span>Liste des jeux + actions</span>
+                            </div>
+                            <div class="page-card">
+                                <strong>/dashboard/add</strong>
+                                <span>Formulaire d'ajout</span>
+                            </div>
+                            <div class="page-card">
+                                <strong>/explore</strong>
+                                <span>Collections publiques</span>
+                            </div>
+                            <div class="page-card">
+                                <strong>/</strong>
+                                <span>Page d'accueil</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-step="5">
+                    <div class="timeline-marker">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3>Tableau de bord et statistiques</h3>
+                            <span class="timeline-time"><i class="fas fa-clock"></i> 20 min</span>
+                        </div>
+                        <ul>
+                            <li>Nombre total de jeux</li>
+                            <li>Répartition par statut</li>
+                            <li>Note moyenne de la collection</li>
+                            <li>Plateforme la plus jouée</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-step="6">
+                    <div class="timeline-marker">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3>Design et finitions</h3>
+                            <span class="timeline-time"><i class="fas fa-clock"></i> 20 min</span>
+                        </div>
+                        <ul>
+                            <li>Thème visuel cohérent</li>
+                            <li>Navigation claire et responsive</li>
+                            <li>Feedback visuel (loading, confirmations)</li>
+                            <li>Animations Tailwind</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== BONUS ========== -->
+    <section class="section section-dark" id="bonus">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Points supplémentaires</span>
+                <h2>Fonctionnalités bonus</h2>
+                <p>Allez plus loin pour obtenir des points supplémentaires</p>
+            </div>
+            <div class="bonus-grid">
+                <div class="bonus-card">
+                    <div class="bonus-points">+3 pts</div>
+                    <h3><i class="fas fa-search"></i> Recherche</h3>
+                    <p>Barre de recherche pour filtrer les jeux par titre</p>
+                </div>
+                <div class="bonus-card">
+                    <div class="bonus-points">+4 pts</div>
+                    <h3><i class="fas fa-heart"></i> Favoris</h3>
+                    <p>Marquer des jeux d'autres utilisateurs comme favoris</p>
+                </div>
+                <div class="bonus-card">
+                    <div class="bonus-points">+2 pts</div>
+                    <h3><i class="fas fa-sort"></i> Tri avancé</h3>
+                    <p>Trier par note, date, statut ou plateforme</p>
+                </div>
+                <div class="bonus-card">
+                    <div class="bonus-points">+5 pts</div>
+                    <h3><i class="fas fa-plug"></i> API externe</h3>
+                    <p>Intégrer RAWG.io pour auto-compléter les infos des jeux</p>
+                </div>
+            </div>
+
+            <!-- DÉFI COMMENTAIRES -->
+            <div class="challenge-card">
+                <div class="challenge-header">
+                    <div>
+                        <span class="challenge-badge"><i class="fas fa-trophy"></i> Défi spécial</span>
+                        <h3>Commentaires sur les collections</h3>
+                    </div>
+                    <div class="challenge-reward">+2% sur la moyenne du cours</div>
+                </div>
+                <p>Permettre aux utilisateurs de laisser des commentaires sur les collections publiques des autres membres.</p>
+                <div class="challenge-steps">
+                    <div class="challenge-step">
+                        <span class="step-num">1</span>
+                        <div>
+                            <strong>Modèle Prisma</strong>
+                            <p>Ajouter un modèle <code>Comment</code> (id, contenu, userId, targetUserId, createdAt)</p>
+                        </div>
+                    </div>
+                    <div class="challenge-step">
+                        <span class="step-num">2</span>
+                        <div>
+                            <strong>Migration</strong>
+                            <p>Appliquer <code>prisma migrate dev --name add-comments</code></p>
+                        </div>
+                    </div>
+                    <div class="challenge-step">
+                        <span class="step-num">3</span>
+                        <div>
+                            <strong>Server Actions</strong>
+                            <p>addComment, getComments, deleteComment</p>
+                        </div>
+                    </div>
+                    <div class="challenge-step">
+                        <span class="step-num">4</span>
+                        <div>
+                            <strong>Interface</strong>
+                            <p>Section commentaires sous chaque collection publique</p>
+                        </div>
+                    </div>
+                    <div class="challenge-step">
+                        <span class="step-num">5</span>
+                        <div>
+                            <strong>Validation</strong>
+                            <p>Auth requise, 500 car. max, pas de self-comment</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== BARÈME ========== -->
+    <section class="section" id="grading">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Évaluation</span>
+                <h2>Barème de notation</h2>
+                <p>100 points + 14 points bonus + 2% sur la moyenne</p>
+            </div>
+            <div class="grading-table-wrapper">
+                <table class="grading-table">
+                    <thead>
+                        <tr>
+                            <th>Critère</th>
+                            <th>Points</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="category-row">
+                            <td colspan="2"><i class="fas fa-database"></i> 1. Base de données et Prisma</td>
+                        </tr>
+                        <tr><td>Schéma Prisma correct</td><td>5</td></tr>
+                        <tr><td>Connexion fonctionnelle à Neon</td><td>5</td></tr>
+                        <tr><td>Client Prisma singleton</td><td>2</td></tr>
+
+                        <tr class="category-row">
+                            <td colspan="2"><i class="fas fa-lock"></i> 2. Authentification Clerk</td>
+                        </tr>
+                        <tr><td>Inscription et connexion fonctionnelles</td><td>5</td></tr>
+                        <tr><td>Middleware de protection des routes</td><td>5</td></tr>
+                        <tr><td>Affichage conditionnel (SignedIn / SignedOut)</td><td>3</td></tr>
+                        <tr><td>Utilisation de userId dans les actions</td><td>2</td></tr>
+
+                        <tr class="category-row">
+                            <td colspan="2"><i class="fas fa-code"></i> 3. Server Actions et CRUD</td>
+                        </tr>
+                        <tr><td>Ajout d'un jeu (Create)</td><td>5</td></tr>
+                        <tr><td>Affichage de la collection (Read)</td><td>5</td></tr>
+                        <tr><td>Modification d'un jeu (Update)</td><td>5</td></tr>
+                        <tr><td>Suppression d'un jeu (Delete)</td><td>5</td></tr>
+                        <tr><td>Validation des données</td><td>3</td></tr>
+
+                        <tr class="category-row">
+                            <td colspan="2"><i class="fas fa-paint-brush"></i> 4. Interface utilisateur</td>
+                        </tr>
+                        <tr><td>Page d'accueil attrayante</td><td>5</td></tr>
+                        <tr><td>Dashboard fonctionnel et organisé</td><td>5</td></tr>
+                        <tr><td>Page d'exploration</td><td>5</td></tr>
+                        <tr><td>Statistiques de la collection</td><td>5</td></tr>
+                        <tr><td>Design responsive</td><td>3</td></tr>
+                        <tr><td>Cohérence visuelle et qualité du design</td><td>4</td></tr>
+
+                        <tr class="category-row">
+                            <td colspan="2"><i class="fab fa-github"></i> 5. Travail d'équipe et qualité</td>
+                        </tr>
+                        <tr><td>Dépôt GitHub avec historique de commits</td><td>4</td></tr>
+                        <tr><td>Qualité du code TypeScript</td><td>4</td></tr>
+                        <tr><td>README.md du projet</td><td>2</td></tr>
+                        <tr><td>Gestion des erreurs</td><td>3</td></tr>
+
+                        <tr class="category-row bonus-category">
+                            <td colspan="2"><i class="fas fa-star"></i> 6. Bonus</td>
+                        </tr>
+                        <tr class="bonus-row"><td>Recherche par titre</td><td>+3</td></tr>
+                        <tr class="bonus-row"><td>Favoris d'autres utilisateurs</td><td>+4</td></tr>
+                        <tr class="bonus-row"><td>Tri avancé</td><td>+2</td></tr>
+                        <tr class="bonus-row"><td>Intégration API externe</td><td>+5</td></tr>
+                        <tr class="bonus-row challenge-row"><td>Commentaires sur les collections</td><td><strong>+2% moy.</strong></td></tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td><strong>TOTAL</strong></td>
+                            <td><strong>/100 + 14 pts + 2%</strong></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== LIVRABLES ========== -->
+    <section class="section section-dark" id="deliverables">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Remise</span>
+                <h2>Livrables</h2>
+            </div>
+            <div class="deliverables-grid">
+                <div class="deliverable-card">
+                    <div class="deliverable-icon"><i class="fab fa-github"></i></div>
+                    <h3>Lien GitHub</h3>
+                    <p>Dépôt public ou accès accordé au professeur</p>
+                </div>
+                <div class="deliverable-card">
+                    <div class="deliverable-icon"><i class="fas fa-file-alt"></i></div>
+                    <h3>README.md</h3>
+                    <ul>
+                        <li>Noms et numéros des membres</li>
+                        <li>Description du projet</li>
+                        <li>Instructions d'installation</li>
+                        <li>Captures d'écran (2-3 min.)</li>
+                        <li>Répartition des tâches</li>
+                    </ul>
+                </div>
+                <div class="deliverable-card">
+                    <div class="deliverable-icon"><i class="fas fa-presentation-screen"></i></div>
+                    <h3>Démonstration</h3>
+                    <p>5 minutes par équipe lors de la prochaine séance. Chaque membre doit expliquer sa contribution.</p>
+                </div>
+            </div>
+
+            <div class="integrity-box">
+                <h3><i class="fas fa-exclamation-triangle"></i> Critères d'intégrité</h3>
+                <ul>
+                    <li>L'historique Git doit montrer une <strong>participation équitable</strong> de tous les membres</li>
+                    <li>L'IA est permise pour <strong>comprendre</strong>, mais le code doit être explicable par chaque membre</li>
+                    <li>Chaque membre doit pouvoir répondre à des questions sur le code lors de la démo</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <p><i class="fas fa-gamepad"></i> GameVault — Services Web · Collège de Maisonneuve · Hiver 2026</p>
+            <p class="footer-sub">Bon développement et amusez-vous bien !</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
