@@ -208,18 +208,35 @@ npx prisma init</code></pre>
                         </ul>
                         <div class="code-block">
                             <div class="code-header"><i class="fas fa-file-code"></i> prisma/schema.prisma</div>
-                            <pre><code>enum GameStatus { A_JOUER  EN_COURS  TERMINE  ABANDONNE }
-enum Platform   { PC  PS5  XBOX  SWITCH  MOBILE  AUTRE }
+                            <pre><code>enum GameStatus {
+  A_JOUER
+  EN_COURS
+  TERMINE
+  ABANDONNE
+}
+
+enum Platform {
+  PC
+  PS5
+  XBOX
+  SWITCH
+  MOBILE
+  AUTRE
+}
 
 model Game {
-  id        Int        @id @default(autoincrement())
-  title     String
-  platform  Platform
-  status    GameStatus @default(A_JOUER)
-  rating    Int?
-  userId    String
-  isPublic  Boolean    @default(true)
-  // ... timestamps
+  id          Int        @id @default(autoincrement())
+  title       String
+  platform    Platform
+  status      GameStatus @default(A_JOUER)
+  rating      Int?       // Note sur 5 (nullable)
+  imageUrl    String?
+  userId      String     // ID Clerk de l'utilisateur
+  isPublic    Boolean    @default(true)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@index([userId])
 }</code></pre>
                         </div>
                     </div>
